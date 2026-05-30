@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PUPIL-VET — Gabinet Weterynaryjny</title>
+
+<!-- Nowoczesny font z Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary-color: #237f3a;     /* Dokładny, piękny odcień zieleni z Twojego obrazka */
+  --secondary-color: #3ca658;   /* Jaśniejszy akcent do podświetleń */
+  --text-dark: #2d3748;         /* Ciemnoszary dla świetnej czytelności */
+  --text-light: #526356;        /* Szary z lekką nutą zieleni do opisów */
+  --bg-main: #f3f7f4;           /* Bardzo jasne, czyste, świeże tło strony */
+  --bg-card: #ffffff;           /* Tło dla kafelków i zakładek */
+  --radius: 16px;               /* Modne, zaokrąglone rogi */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #175426 100%);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+header .doctor-name {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-bottom: 12px;
+  opacity: 0.95;
+}
+
+header p {
+  font-size: 1.05rem;
+  color: #daf0e0;
+  font-weight: 400;
+}
+
+/* Nawigacja */
+nav {
+  background: var(--bg-card);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+nav button {
+  background: transparent;
+  border: none;
+  color: var(--text-light);
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+nav button:hover {
+  background: #f0f7f2;
+  color: var(--primary-color);
+}
+
+nav button.active-nav {
+  background: rgba(35, 127, 58, 0.12);
+  color: var(--primary-color);
+}
+
+/* Główny kontener zakładek */
+.tab {
+  display: none;
+  max-width: 850px;
+  margin: 40px auto;
+  background: var(--bg-card);
+  padding: 40px;
+  border-radius: var(--radius);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: var(--transition);
+  box-shadow: 0 10px 30px rgba(35, 127, 58, 0.04);
+}
+
+.tab.active {
+  display: block;
+}
+
+.tab.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typografia wewnątrz sekcji */
+h2 {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  margin-bottom: 20px;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 50px;
+  height: 4px;
+  background-color: var(--secondary-color);
+  border-radius: 2px;
+}
+
+h3 {
+  font-size: 1.3rem;
+  margin: 35px 0 15px 0;
+  color: var(--primary-color);
+}
+
+p {
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  font-size: 1.05rem;
+}
+
+/* Nowoczesne listy pionowe (jedna pod drugą) */
+.vertical-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.vertical-list li {
+  background: #f5f9f6;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-left: 4px solid var(--primary-color);
+  transition: var(--transition);
+}
+
+.vertical-list li:hover {
+  background: #ffffff;
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(35, 127, 58, 0.05);
+}
+
+/* Układ dla sekcji kontaktowej z mapą */
+.contact-layout {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.contact-details {
+  flex: 1;
+}
+
+.contact-map {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 250px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.contact-info p {
+  background: #f5f9f6;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.phone-note {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: normal;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+.payment-list {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.payment-list li {
+  background: #e4efe6;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+/* Przyciski Akcji */
+.action-buttons {
+  margin-top: 35px;
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+button.btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(35, 127, 58, 0.2);
+}
+
+button.btn:hover {
+  background: #1c662e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(35, 127, 58, 0.3);
+}
+
+button.btn-secondary {
+  background: transparent;
+  color: var(--primary-color);
+  border: 2px solid var(--primary-color);
+  box-shadow: none;
+}
+
+button.btn-secondary:hover {
+  background: rgba(35, 127, 58, 0.05);
+  color: var(--primary-color);
+  box-shadow: none;
+}
+
+/* RWD - Dostosowanie do telefonów */
+@media (max-width: 768px) {
+  header {
+    padding: 40px 15px;
+  }
+  header h1 {
+    font-size: 2rem;
+  }
+  header .doctor-name {
+    font-size: 1.1rem;
+  }
+  .tab {
+    margin: 15px;
+    padding: 25px;
+  }
+  nav {
+    padding: 8px;
+  }
+  nav button {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    flex-grow: 1;
+  }
+  .contact-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .contact-map {
+    min-width: 100%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Gabinet Weterynaryjny PUPIL-VET</h1>
+  <div class="doctor-name">lek. wet. Mariusz Pisarski</div>
+  <p>Profesjonalna opieka nad zwierzętami</p>
+</header>
+
+<nav>
+  <button id="btn-home" class="nav-btn active-nav" onclick="showTab('home')">Strona główna</button>
+  <button id="btn-about" class="nav-btn" onclick="showTab('about')">O mnie</button>
+  <button id="btn-services" class="nav-btn" onclick="showTab('services')">Usługi</button>
+  <button id="btn-contact" class="nav-btn" onclick="showTab('contact')">Kontakt</button>
+</nav>
+
+<div id="home" class="tab active show">
+  <h2>Twój pupil w najlepszych rękach</h2>
+
+  <p>
+    Profesjonalna opieka weterynaryjna dla psów, kotów i innych zwierząt domowych.
+    Łączymy doświadczenie, nowoczesną diagnostykę i indywidualne podejście do każdego pacjenta.
+  </p>
+
+  <h3>Dlaczego warto nam zaufać?</h3>
+
+  <ul class="vertical-list">
+    <li>🚨 W nagłych wypadkach przyjmujemy całodobowo</li>
+    <li>🐾 Troskliwa opieka nad każdym pacjentem</li>
+    <li>🔬 Nowoczesna diagnostyka i leczenie</li>
+    <li>❤️ Spokojne i indywidualne podejście</li>
+    <li>🌱 Doświadczenie i pasja do zwierząt</li>
+  </ul>
+
+  <div class="action-buttons">
+    <button class="btn" onclick="showTab('services')">Nasze usługi</button>
+    <button class="btn btn-secondary" onclick="showTab('contact')">Kontakt</button>
+  </div>
+</div>
+
+<div id="about" class="tab">
+  <h2>O mnie</h2>
+  <p>
+    Nazywam się <b>lek. wet. Mariusz Pisarski</b>. Medycyna weterynaryjna to dla mnie nie tylko zawód, ale przede wszystkim życiowa pasja. Od lat niosę pomoc mniejszym i większym czworonogom, dbając o ich zdrowie, komfort i dobre samopoczucie. 
+  </p>
+  <p>
+    Ukończyłem studia weterynaryjne w <b>2000</b> roku na <b>Uniwersytecie Przyrodniczym w Lublinie</b>. Zdobyte doświadczenie w gabinetach pozwala mi na trafną diagnostykę oraz skuteczne prowadzenie nawet skomplikowanych przypadków chorobowych.
+  </p>
+  <p>
+    W mojej pracy zawodowej kieruję się zasadą, że <b>każdy pacjent zasługuje na pełne zaangażowanie, empatię i cierpliwość</b>. Doskonale rozumiem, że wizyta u lekarza weterynarii bywa stresująca zarówno dla zwierzaka, jak i dla jego właściciela. Dlatego dbam o to, by w gabinecie PUPIL-VET panowała przyjazna, spokojna i pełna zrozumienia atmosfera. 
+  </p>
+  <p>
+    Prywatnie jestem dumny z bycia opiekunem <b>4 przygarniętych kotów</b>, którzy codziennie przypominają mi, jak silna i piękna jest więź między człowiekiem a zwierzęciem. 
+  </p>
+  <p style="font-weight: 600; color: var(--primary-color); margin-top: 20px;">
+    Zapraszam do gabinetu — chętnie poznam Twojego pupila i pomogę zadbać o jego zdrowie!
+  </p>
+</div>
+
+<div id="services" class="tab">
+  <h2>Usługi</h2>
+  
+  <ul class="vertical-list">
+    <li>🩺 Badania profilaktyczne</li>
+    <li>💉 Szczepienia</li>
+    <li>🧪 Diagnostyka i leczenie</li>
+    <li>✂️ Zabiegi chirurgiczne</li>
+    <li>🖥️ USG</li>
+    <li>🔬 Badania laboratoryjne</li>
+    <li>🌐 Chipowanie i paszporty</li>
+    <li>🍏 Porady żywieniowe</li>
+    <li>🏠 Wizyty domowe</li>
+  </ul>
+</div>
+
+<div id="contact" class="tab">
+  <h2>Kontakt</h2>
+
+  <!-- Elastyczny układ: dane kontaktowe + mini mapka -->
+  <div class="contact-layout">
+    <div class="contact-details contact-info">
+      <p>📍 <b>Adres:</b> 42-300 Myszków, ul. Polna 21 a</p>
+      <p>
+        📞 <b>Telefon:</b> <span style="color: #e53e3e; font-size: 1.2rem; font-weight: bold; display: block; margin-top: 5px;">609 053 002</span>
+        <span class="phone-note">💡 Mile widziany wcześniejszy kontakt telefoniczny</span>
+        <span class="phone-note" style="color: #e53e3e; font-weight: 600;">🚨 Nagłe przypadki – całodobowo</span>
+      </p>
+    </div>
+    
+    <div class="contact-map">
+      <!-- Mini mapka Google wskazująca na podany adres -->
+      <iframe src="https://maps.google.com/maps?q=Myszk%C3%B3w,%20ul.%20Polna%2021%20a&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+    </div>
+  </div>
+
+  <h3>Godziny otwarcia</h3>
+  <div class="contact-info">
+    <p><b>Poniedziałek - Piątek:</b> 10:00 - 20:00</p>
+    <p><b>Sobota:</b> 10:00 - 14:00</p>
+    <p>🚨 <b>Nagłe przypadki:</b> całodobowo</p>
+  </div>
+
+  <h3>Płatności</h3>
+  <ul class="payment-list">
+    <li>Gotówka</li>
+    <li>Karta</li>
+    <li>BLIK</li>
+  </ul>
+
+  <h3>Udogodnienia dla klientów</h3>
+  <ul class="vertical-list">
+    <li>🚗 Prywatny parking bezpośrednio przed gabinetem</li>
+    <li>♿ Wygodny podjazd dla wózków i transporterów</li>
+    <li>🚻 Toaleta dostępna dla klientów</li>
+  </ul>
+</div>
+
+<script>
+function showTab(tabId) {
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => tab.classList.remove('active', 'show'));
+
+  const navButtons = document.querySelectorAll('.nav-btn');
+  navButtons.forEach(btn => btn.classList.remove('active-nav'));
+  
+  const currentBtn = document.getElementById('btn-' + tabId);
+  if(currentBtn) {
+    currentBtn.classList.add('active-nav');
+  }
+
+  const activeTab = document.getElementById(tabId);
+  activeTab.classList.add('active');
+
+  setTimeout(() => {
+    activeTab.classList.add('show');
+  }, 10);
+}
+</script>
+
+</body>
+</html>
